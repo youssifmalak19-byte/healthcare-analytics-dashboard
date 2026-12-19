@@ -1,40 +1,84 @@
 # Healthcare Analytics Dashboard
 
-A healthcare analytics dashboard built on a public dataset, developed in both **Power BI** and **Tableau** (2026).
+NTI Advanced Data Analytics (2026) graduation project, built by a team of five on Synthea synthetic healthcare data.
 
-> **Draft status.** Everything marked TODO needs Malak's own words before this repo is shared with anyone. Nothing below is inferred.
+The dataset simulates patients, encounters, claims, medications, procedures, providers and payers. We cleaned and modelled the data into a star schema, then built a Power BI report, two Tableau dashboards with a story, and a Python analysis notebook on top of it.
 
-## The question it answers
+## Team and roles
 
-TODO: what decision or question this dashboard was built to answer, and who it was for.
+| Team member | Work |
+| --- | --- |
+| Malak Youssif and Nourhan Ahmed | Data cleaning, data modelling, and the four Power BI dashboards |
+| Dareen Elsayed and Clara Ehab | The Python analysis |
+| Basnt Ibrahim | The two Tableau dashboards and the story |
 
-## The data
+## What is in the repo
 
-- **Source:** TODO (the public dataset's name, plus a link)
-- **Size and period covered:** TODO
-- **Fields used:** TODO
+| Folder | Contents |
+| --- | --- |
+| `powerbi/` | Screenshots of the Power BI report |
+| `tableau/` | Screenshots of the two Tableau dashboards and the Tableau workbook (`.twb`) |
+| `python/` | The Python analysis notebook |
+| `data-model/` | The star schema used by the Power BI report |
 
-## What I did to it
+## The data model
 
-- **Data cleaning:** TODO (the specific steps: missing values, duplicates, data types, outliers)
-- **Data modeling:** TODO (tables, relationships, star schema or flat model, calculated columns)
-- **DAX measures:** TODO (the measures that matter, and what each one calculates)
-- **Two tools:** the same analysis built in Power BI and in Tableau. TODO: what differed between the two builds.
+The Power BI report uses a star schema built from the Synthea CSV export. `encounters`, `claims`, `claims_transactions` and `procedures` are the fact tables. `patients`, `providers`, `organizations`, `payers`, `conditions` and a `Calendar` date table are the dimensions.
 
-## What the numbers said
+![Star schema](data-model/star-schema.jpeg)
 
-TODO: three to five findings, with the actual figures.
+## Power BI report
 
-## What the dashboard shows
+The report is called *Healthcare Enterprise System* and opens on a home page that links to each section. Screenshots of the pages are below.
 
-TODO: the pages and the main visuals.
+### Home
 
-TODO: screenshots (do not commit patient-identifying or raw-row screenshots).
+![Home page](powerbi/01-home.jpeg)
+
+Navigation page for the report.
+
+### Cost Overview
+
+![Cost overview](powerbi/02-cost-overview.jpeg)
+
+Cost over time, cost by encounter class, financial exposure per encounter class, and the relationship between risk score and cost. Headline figures on the page: 16.81M total cost, 6K encounters, 3K average cost per encounter, 74% coverage rate and 4.35M uncovered cost.
+
+### Claims and Insurance
+
+![Claims and insurance](powerbi/03-claims-and-insurance.jpeg)
+
+Claims financial flow, the split of claims by status, and payer coverage against financial exposure. Headline figures: 9K claims, 16M in charges, 16M in payments, 100% payment realization rate.
+
+### Patients and Conditions
+
+![Patients and conditions](powerbi/04-patients-and-conditions.jpeg)
+
+Disease cost ranking, patients by age and county, and a breakdown of medical reviews and vitals. Headline figures: 94.44% chronic patients, 143.26K average out-of-pocket cost, 1.69 average conditions per patient.
+
+The report also has a Provider and Organization page.
+
+## Tableau dashboards
+
+### Provider Utilization and Workforce Productivity
+
+![Provider utilization](tableau/01-provider-utilization-and-workforce-productivity.jpeg)
+
+Encounter demand forecast, provider workload and stress, cost differences between specialties, and providers grouped by workload category.
+
+### Facility Capacity and Regional Coverage
+
+![Facility capacity](tableau/02-facility-capacity-and-regional-coverage.jpeg)
+
+Geographic coverage of encounters, encounters against claim cost per hospital, a seasonal workload heatmap, the most strained hospitals and the distribution of encounter classes.
+
+The Tableau workbook is `tableau/healthcare-dashboards.twb`.
+
+## Python analysis
+
+`python/healthcare-analysis.ipynb` covers descriptive statistics, outlier analysis with the IQR method, payer performance, correlation analysis, time series forecasting, classification, regression, clustering and NLP.
+
+The notebook reads the Synthea CSV export from a local folder. The export is not included here because of its size; it is available from [Synthea](https://synthea.mitre.org/).
 
 ## Tools
 
-Power BI (DAX, Power Query), Tableau
-
-## Year
-
-2026
+Power BI (Power Query, DAX), Tableau, Python (pandas, NumPy, matplotlib, seaborn, scikit-learn), SQL.
